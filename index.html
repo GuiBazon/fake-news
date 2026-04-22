@@ -1,642 +1,769 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Operação Claridade: O Guia do Escoteiro Contra a Desinformação</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia Contra a Desinformação | Patrulha Xingu</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        :root {
-            /* Palette Escoteira Moderna */
-            --hue: 210; /* Base Blue */
-            --primary: hsl(var(--hue), 60%, 45%); /* Trust Blue */
-            --primary-dark: hsl(var(--hue), 60%, 30%);
-            --accent: hsl(150, 50%, 45%); /* Mint Green (Clarity) */
-            --warning: hsl(15, 80%, 55%); /* Warn Orange */
-            --bg: hsl(210, 20%, 97%);
-            --card-bg: #ffffff;
-            --text: hsl(var(--hue), 20%, 15%);
-            --text-light: hsl(var(--hue), 10%, 45%);
-            --ease: cubic-bezier(0.23, 1, 0.32, 1);
-        }
+      :root {
+        /* Palette Escoteira Moderna */
+        --hue: 210; /* Base Blue */
+        --primary: hsl(var(--hue), 60%, 45%); /* Trust Blue */
+        --primary-dark: hsl(var(--hue), 60%, 30%);
+        --accent: hsl(150, 50%, 45%); /* Mint Green (Clarity) */
+        --warning: hsl(15, 80%, 55%); /* Warn Orange */
+        --bg: hsl(210, 20%, 97%);
+        --card-bg: #ffffff;
+        --text: hsl(var(--hue), 20%, 15%);
+        --text-light: hsl(var(--hue), 10%, 45%);
+        --ease: cubic-bezier(0.23, 1, 0.32, 1);
+      }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            outline: none;
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        outline: none;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: "Poppins", sans-serif;
+        font-weight: 300;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        color: var(--primary-dark);
+        letter-spacing: -1px;
+      }
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
 
-        html {
-            scroll-behavior: smooth; /* Rolagem Suave */
-        }
+      /* --- Hero Section --- */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--primary)
+        );
+        color: white;
+        padding: 12rem 1.5rem 10rem;
+        text-align: center;
+        position: relative;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -50px;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        background-color: var(--bg);
+        border-radius: 50% 50% 0 0;
+      }
+      .escoteiro-badge {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        animation: slideUp 0.6s var(--ease);
+        font-weight: 500;
+      }
+      .hero h1 {
+        color: white;
+        font-size: clamp(2.8rem, 6vw, 4.5rem);
+        margin-bottom: 1.5rem;
+        animation: slideUp 0.8s var(--ease);
+      }
+      .hero p {
+        font-size: 1.3rem;
+        opacity: 0.95;
+        max-width: 700px;
+        margin: 0 auto 3rem;
+        animation: slideUp 1s var(--ease);
+      }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'Poppins', sans-serif;
-            font-weight: 300;
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
+      /* --- Section Títulos --- */
+      .section-title {
+        text-align: center;
+        margin-bottom: 5rem;
+      }
+      .section-title h2 {
+        font-size: 2.5rem;
+        display: inline-block;
+        position: relative;
+      }
+      .section-title h2::after {
+        content: "";
+        display: block;
+        width: 70%;
+        height: 5px;
+        background-color: var(--accent);
+        margin: 12px auto 0;
+        border-radius: 2.5px;
+      }
 
-        h1, h2, h3, h4 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            color: var(--primary-dark);
-            letter-spacing: -1px;
-        }
+      /* --- Por Que Caímos Section --- */
+      .problem {
+        padding: 10rem 0 8rem;
+      }
+      .problem-content {
+        display: flex;
+        align-items: center;
+        gap: 4rem;
+      }
+      .problem-text {
+        flex: 1.2;
+      }
+      .problem-text h3 {
+        font-size: 1.7rem;
+        margin-bottom: 1.5rem;
+        color: var(--warning);
+      }
+      .problem-text p {
+        font-size: 1.1rem;
+        color: var(--text-light);
+        margin-bottom: 1.5rem;
+      }
+      .problem-visual {
+        flex: 0.8;
+        background: var(--warning);
+        color: white;
+        padding: 3rem;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(231, 76, 60, 0.25);
+        text-align: center;
+        transform: rotate(4deg);
+        transition: transform 0.3s ease;
+      }
+      .problem-visual:hover {
+        transform: rotate(0deg) scale(1.02);
+      }
+      .problem-visual h4 {
+        color: white;
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+      }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
+      /* --- Regras Section --- */
+      .rules {
+        padding: 10rem 0;
+        background-color: white;
+      }
+      .rules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+      }
+      .rule-card {
+        background-color: white;
+        padding: 3rem;
+        border-radius: 20px;
+        border: 1px solid #eee;
+        transition: all 0.4s var(--ease);
+        position: relative;
+        overflow: hidden;
+      }
+      .rule-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 6px;
+        height: 100%;
+        background-color: var(--primary);
+        transition: width 0.3s ease;
+      }
+      .rule-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      }
+      .rule-card:hover::before {
+        width: 12px;
+      }
+      .rule-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .rule-card p {
+        color: var(--text-light);
+      }
 
-        /* --- Hero Section --- */
+      /* --- Interactive Quiz Section --- */
+      .quiz {
+        padding: 10rem 0;
+        background: linear-gradient(135deg, var(--primary-dark), #1a252f);
+        color: white;
+        position: relative;
+      }
+      .quiz::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTAgMGg0MHY0MEgwVjB6bTIwIDIwaDIwdjIwSDIWMjB6TTAgMjBoMjB2MjBIMFYyMHoyMCAwaDIwdjIwSDIwVjB6Ii8+PC9nPjwvZz48L3N2Zz4=");
+        opacity: 0.5;
+      }
+      .quiz .container {
+        position: relative;
+        z-index: 1;
+      }
+      .quiz-title h2 {
+        color: white;
+        margin-bottom: 5rem;
+        text-align: center;
+      }
+      .quiz-container {
+        max-width: 750px;
+        margin: 0 auto;
+        background: white;
+        color: var(--text);
+        padding: 4rem;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+      #quiz-status {
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      #headline-box {
+        background-color: var(--bg);
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 3rem;
+        border-left: 6px solid #ddd;
+        transition: border-color 0.3s ease;
+      }
+      #headline-box h4 {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 500;
+        line-height: 1.6;
+      }
+      .quiz-options {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+      }
+      #quiz-result {
+        margin-top: 3rem;
+        font-weight: 500;
+        padding: 1.5rem;
+        border-radius: 10px;
+        display: none;
+        font-size: 1.1rem;
+      }
+
+      /* --- Action Center Section --- */
+      .action-center {
+        padding: 10rem 0;
+        background-color: white;
+      }
+      .fact-check-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2.5rem;
+        margin-top: 4rem;
+      }
+      .fact-check-card {
+        background: var(--bg);
+        padding: 2.5rem;
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid #eee;
+        transition: all 0.3s ease;
+      }
+      .fact-check-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+      .fact-check-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+      }
+      .fact-check-card p {
+        color: var(--text-light);
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+        min-height: 60px;
+      }
+
+      /* --- Conclusão Section --- */
+      .conclusion {
+        padding: 12rem 0;
+        background: linear-gradient(135deg, var(--accent), #2ecc71);
+        color: white;
+        text-align: center;
+      }
+      .conclusion h2 {
+        color: white;
+        font-size: 2.8rem;
+        margin-bottom: 1.5rem;
+      }
+      .conclusion p {
+        font-size: 1.3rem;
+        max-width: 700px;
+        margin: 0 auto 3rem;
+        opacity: 0.95;
+      }
+      .oath-box {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: inline-block;
+        margin-bottom: 3rem;
+        font-weight: 500;
+        font-size: 1.2rem;
+        font-style: italic;
+      }
+
+      /* --- Buttons --- */
+      .btn {
+        display: inline-block;
+        padding: 16px 32px;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-size: 0.95rem;
+        color: white;
+        border: none;
+        border-radius: 40px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.3s var(--ease);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      }
+      .btn-primary {
+        background-color: var(--accent);
+        color: white;
+      }
+      .btn-primary:hover {
+        background-color: #27ae60;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(39, 174, 96, 0.4);
+      }
+      .btn-hero {
+        background-color: white;
+        color: var(--primary);
+      }
+      .btn-hero:hover {
+        background-color: #f1f1f1;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+      }
+      .btn-quiz {
+        background-color: #f1f1f1;
+        color: var(--text);
+        padding: 12px 24px;
+        font-size: 0.9rem;
+      }
+      .btn-quiz:hover {
+        background-color: #ddd;
+      }
+      .btn-quiz-primary {
+        background-color: var(--primary);
+        color: white;
+        padding: 12px 24px;
+        font-size: 0.9rem;
+      }
+      .btn-quiz-primary:hover {
+        background-color: var(--primary-dark);
+      }
+      .btn-oath {
+        background-color: var(--primary-dark);
+        color: white;
+      }
+      .btn-oath:hover {
+        background-color: #1a252f;
+        transform: translateY(-3px);
+      }
+
+      /* --- Footer --- */
+      footer {
+        text-align: center;
+        padding: 5rem 1.5rem;
+        color: var(--text-light);
+        font-size: 0.95rem;
+        background-color: white;
+      }
+
+      /* --- Animations --- */
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
         .hero {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-            color: white;
-            padding: 12rem 1.5rem 10rem;
-            text-align: center;
-            position: relative;
+          padding: 10rem 1.5rem 8rem;
         }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -50px;
-            left: 0;
-            width: 100%;
-            height: 100px;
-            background-color: var(--bg);
-            border-radius: 50% 50% 0 0;
-        }
-
-        .escoteiro-badge {
-            display: inline-flex;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.15);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            animation: slideUp 0.6s var(--ease);
-        }
-
-        .hero h1 {
-            color: white;
-            font-size: clamp(2.8rem, 6vw, 4.5rem);
-            margin-bottom: 1.5rem;
-            animation: slideUp 0.8s var(--ease);
-        }
-
-        .hero p {
-            font-size: 1.4rem;
-            opacity: 0.9;
-            max-width: 700px;
-            margin: 0 auto 3rem;
-            animation: slideUp 1s var(--ease);
-        }
-
-        /* --- Section Títulos --- */
-        .section-title {
-            text-align: center;
-            margin-bottom: 5rem;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            display: inline-block;
-            position: relative;
-        }
-
-        .section-title h2::after {
-            content: '';
-            display: block;
-            width: 70%;
-            height: 5px;
-            background-color: var(--accent);
-            margin: 12px auto 0;
-            border-radius: 2.5px;
-        }
-
-        /* --- Por Que Caímos Section (Humana) --- */
-        .problem {
-            padding: 10rem 0 8rem;
-        }
-
         .problem-content {
-            display: flex;
-            align-items: center;
-            gap: 4rem;
+          flex-direction: column-reverse;
+          text-align: center;
         }
-
-        .problem-text {
-            flex: 1.2;
-        }
-
-        .problem-text h3 {
-            font-size: 1.7rem;
-            margin-bottom: 1.5rem;
-            color: var(--warning);
-        }
-
-        .problem-text p {
-            font-size: 1.1rem;
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-        }
-
         .problem-visual {
-            flex: 0.8;
-            background: var(--warning);
-            color: white;
-            padding: 3rem;
-            border-radius: 25px;
-            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.25);
-            text-align: center;
-            transform: rotate(4deg);
-            transition: transform 0.3s ease;
+          transform: none;
+          width: 100%;
+          margin-bottom: 2rem;
+          padding: 2rem;
         }
-
-        .problem-visual:hover {
-            transform: rotate(0deg) scale(1.02);
-        }
-
-        .problem-visual h4 {
-            color: white;
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-        }
-
-        /* --- Regras Section (Interactive Cards) --- */
-        .rules {
-            padding: 10rem 0;
-            background-color: white;
-        }
-
-        .rules-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .rule-card {
-            background-color: white;
-            padding: 3rem;
-            border-radius: 20px;
-            border: 1px solid #eee;
-            transition: all 0.4s var(--ease);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .rule-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 6px;
-            height: 100%;
-            background-color: var(--primary);
-            transition: width 0.3s ease;
-        }
-
-        .rule-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
-        }
-
-        .rule-card:hover::before {
-            width: 12px;
-        }
-
-        .rule-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .rule-card p {
-            color: var(--text-light);
-        }
-
-        /* --- Interactive Quiz Section --- */
-        .quiz {
-            padding: 10rem 0;
-            background: linear-gradient(135deg, var(--primary-dark), #1a252f);
-            color: white;
-            position: relative;
-        }
-
-        .quiz::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTAgMGg0MHY0MEgwVjB6bTIwIDIwaDIwdjIwSDIWMjB6TTAgMjBoMjB2MjBIMFYyMHoyMCAwaDIwdjIwSDIwVjB6Ii8+PC9nPjwvZz48L3N2Zz4=');
-            opacity: 0.5;
-        }
-
-        .quiz .container { position: relative; z-index: 1; }
-
-        .quiz-title h2 { color: white; margin-bottom: 5rem; text-align: center;}
-
         .quiz-container {
-            max-width: 750px;
-            margin: 0 auto;
-            background: white;
-            color: var(--text);
-            padding: 4rem;
-            border-radius: 25px;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+          padding: 2.5rem;
         }
-
-        #quiz-status {
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        #headline-box {
-            background-color: var(--bg);
-            padding: 2rem;
-            border-radius: 15px;
-            margin-bottom: 3rem;
-            border-left: 6px solid #ddd;
-            transition: border-color 0.3s ease;
-        }
-
-        #headline-box h4 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 500;
-            line-height: 1.6;
-        }
-
         .quiz-options {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
+          flex-direction: column;
+          gap: 1.2rem;
         }
-
-        #quiz-result {
-            margin-top: 3rem;
-            font-weight: 500;
-            padding: 1.5rem;
-            border-radius: 10px;
-            display: none;
-            font-size: 1.1rem;
+        .btn-quiz,
+        .btn-quiz-primary {
+          width: 100%;
         }
-
-        /* --- Action Center Section (Prática) --- */
-        .action-center {
-            padding: 10rem 0;
-            background-color: white;
-        }
-
-        .fact-check-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2.5rem;
-            margin-top: 4rem;
-        }
-
-        .fact-check-card {
-            background: var(--bg);
-            padding: 2.5rem;
-            border-radius: 20px;
-            text-align: center;
-            border: 1px solid #eee;
-            transition: all 0.3s ease;
-        }
-
-        .fact-check-card:hover {
-            transform: scale(1.03);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        }
-
-        .fact-check-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 0.5rem;
-            color: var(--primary);
-        }
-
-        .fact-check-card p {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            margin-bottom: 2rem;
-            min-height: 60px;
-        }
-
-        /* --- Conclusão Section (Human/Escoteira) --- */
-        .conclusion {
-            padding: 12rem 0;
-            background: linear-gradient(135deg, var(--accent), #2ecc71);
-            color: white;
-            text-align: center;
-        }
-
-        .conclusion h2 { color: white; font-size: 2.8rem; margin-bottom: 1.5rem; }
-        .conclusion p { font-size: 1.3rem; max-width: 700px; margin: 0 auto 3rem; opacity: 0.95; }
-        
-        .oath-box {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2rem;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            display: inline-block;
-            margin-bottom: 3rem;
-            font-weight: 500;
-            font-style: italic;
-        }
-
-        /* --- Buttons --- */
-        .btn {
-            display: inline-block;
-            padding: 16px 32px;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-size: 0.95rem;
-            color: white;
-            border: none;
-            border-radius: 40px;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.3s var(--ease);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-        }
-
-        .btn-primary { background-color: var(--accent); color: white; }
-        .btn-primary:hover {
-            background-color: #27ae60;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(39, 174, 96, 0.4);
-        }
-
-        .btn-hero { background-color: white; color: var(--primary); }
-        .btn-hero:hover {
-            background-color: #f1f1f1;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
-        }
-
-        .btn-quiz { background-color: #f1f1f1; color: var(--text); padding: 12px 24px; font-size: 0.9rem;}
-        .btn-quiz:hover { background-color: #ddd; }
-        
-        .btn-quiz-primary { background-color: var(--primary); color: white; padding: 12px 24px; font-size: 0.9rem;}
-        .btn-quiz-primary:hover { background-color: var(--primary-dark); }
-
-        .btn-oath { background-color: var(--primary-dark); color: white; }
-        .btn-oath:hover { background-color: #1a252f; transform: translateY(-3px); }
-
-        /* --- Footer --- */
-        footer {
-            text-align: center;
-            padding: 5rem 1.5rem;
-            color: var(--text-light);
-            font-size: 0.95rem;
-            background-color: white;
-        }
-
-        /* --- Animations --- */
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero { padding: 10rem 1.5rem 8rem; }
-            .problem-content { flex-direction: column-reverse; text-align: center; }
-            .problem-visual { transform: none; width: 100%; margin-bottom: 2rem; padding: 2rem; }
-            .quiz-container { padding: 2.5rem; }
-            .quiz-options { flex-direction: column; gap: 1.2rem; }
-            .btn-quiz, .btn-quiz-primary { width: 100%; }
-        }
+      }
     </style>
-</head>
-<body>
-
+  </head>
+  <body>
     <section class="hero">
-        <div class="container">
-            <div class="escoteiro-badge">🛡️ Operação Claridade | Juramento do Verificador Sênior</div>
-            <h1>A Desinformação Para Aqui.</h1>
-            <p>A Web é um oceano de dados. Sem um guia, você se afoga na mentira. Como escoteiro Sênior, seu compromisso é com a verdade, custe o que custar.</p>
-            <a href="#quiz" class="btn btn-hero">Começar Treinamento</a>
-        </div>
+      <div class="container">
+        <div class="escoteiro-badge">🛡️ Uma Iniciativa da Patrulha Xingu</div>
+        <h1>A Desinformação Para Aqui.</h1>
+        <p>
+          A internet é um oceano de informações, e as Fake News são armadilhas
+          reais que prejudicam a sociedade. Proteja você e sua família
+          aprendendo a identificar o que é mentira.
+        </p>
+        <a href="#quiz" class="btn btn-hero">Faça o Teste Prático</a>
+      </div>
     </section>
 
     <div class="container">
-        
-        <section class="problem">
-            <div class="section-title">
-                <h2>O Ataque Silencioso à Sua Mente</h2>
-            </div>
-            <div class="problem-content">
-                <div class="problem-text">
-                    <h3>Por que nós caímos?</h3>
-                    <p>As Fake News não são projetadas para te informar, mas para te **manipular**. Elas exploram seus preconceitos, seus medos e sua indignação política.</p>
-                    <p>Ao desativar seu senso crítico através da emoção, elas te transformam de um leitor em um **propagador involuntário de mentiras**. Entender isso é o primeiro passo para a defesa.</p>
-                </div>
-                <div class="problem-visual">
-                    <h4>A Isca é Emocional!</h4>
-                    <p>Se uma manchete te deixa instantaneamente com muita raiva, medo ou um desejo urgente de compartilhar, **PARE**. Você está sendo fisgado.</p>
-                </div>
-            </div>
-        </section>
+      <section class="problem">
+        <div class="section-title">
+          <h2>O Ataque Silencioso</h2>
+        </div>
+        <div class="problem-content">
+          <div class="problem-text">
+            <h3>Por que acreditamos nelas?</h3>
+            <p>
+              As Fake News não são criadas apenas para desinformar, mas para
+              **manipular emoções**. Elas exploram nossos medos, indignações e
+              crenças pessoais.
+            </p>
+            <p>
+              Ao desativar nosso senso crítico através do choque ou da raiva,
+              elas nos transformam em **propagadores involuntários**. Entender
+              como essa armadilha funciona é o primeiro passo para a prevenção.
+            </p>
+          </div>
+          <div class="problem-visual">
+            <h4>A Isca é Emocional!</h4>
+            <p>
+              Se uma manchete te causa raiva imediata, pânico ou um desejo
+              urgente de compartilhar no WhatsApp, **PARE**. Você pode estar
+              sendo fisgado.
+            </p>
+          </div>
+        </div>
+      </section>
 
-        <section id="rules" class="rules">
-            <div class="section-title">
-                <h2>O Protocolo de Verificação (4 Regras)</h2>
-            </div>
-            <div class="rules-grid">
-                <div class="rule-card">
-                    <h3>🕵️ 1. Investigue a Fonte</h3>
-                    <p>Quem publicou? É um veículo de notícias reconhecido ou um blog anônimo criado ontem? URLs estranhas são o maior sinal vermelho.</p>
-                </div>
-                <div class="rule-card">
-                    <h3>📅 2. Cheque a Data</h3>
-                    <p>Notícias antigas são frequentemente requentadas e postadas como atuais para causar pânico ou manipular o contexto político.</p>
-                </div>
-                <div class="rule-card">
-                    <h3>📖 3. Leia Além do Título</h3>
-                    <p>Títulos caça-cliques (clickbait) mentem. O texto completo muitas vezes desmente ou explica o título exagerado. Não seja um "leitor de manchete".</p>
-                </div>
-                <div class="rule-card">
-                    <h3>🤔 4. Na Dúvida, Não Compartilhe</h3>
-                    <p>Repassar sem checar é assinar embaixo de uma mentira. A honra escoteira é digna de confiança, não de espalhar boatos.</p>
-                </div>
-            </div>
-        </section>
-
+      <section id="rules" class="rules">
+        <div class="section-title">
+          <h2>4 Regras de Ouro da Verificação</h2>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <h3>🕵️ 1. Investigue a Fonte</h3>
+            <p>
+              Quem publicou a notícia? É um site jornalístico reconhecido ou um
+              blog anônimo? Desconfie de links com finais estranhos.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h3>📅 2. Cheque a Data</h3>
+            <p>
+              Muitos boatos são apenas notícias verdadeiras, porém muito
+              antigas, repostadas fora de contexto para gerar pânico hoje.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h3>📖 3. Leia Além do Título</h3>
+            <p>
+              Títulos na internet são feitos para caçar cliques. Muitas vezes,
+              ao ler o texto completo, você percebe que a manchete era um
+              exagero.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h3>🤔 4. Na Dúvida, Não Compartilhe</h3>
+            <p>
+              Repassar algo sem checar é ajudar a espalhar uma mentira. Seja um
+              cidadão digital responsável e quebre a corrente da desinformação.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
 
     <section id="quiz" class="quiz">
-        <div class="container">
-            <div class="section-title quiz-title">
-                <h2>Treinamento Anti-Desinformação</h2>
-            </div>
-            <div class="quiz-container">
-                <p id="quiz-status">Cenário 1/4 | Grupo da Família</p>
-                <div id="headline-box">
-                    <h4 id="quiz-headline">🚨 ALERTA: Vacina de amanhã contém nanorrobôs que controlam a mente! Não tome! Repasse urgente!</h4>
-                </div>
-                <div class="quiz-options">
-                    <button class="btn btn-quiz" onclick="answerQuiz(true)">👍 Compartilhar Imediatamente</button>
-                    <button class="btn btn-quiz-primary" onclick="answerQuiz(false)">🔎 Checar em Fonte Oficial</button>
-                </div>
-                <p id="quiz-result"></p>
-                <button id="next-btn" class="btn btn-primary" style="display: none; margin-top: 2rem;" onclick="loadNextQuestion()">Próximo Cenário</button>
-            </div>
+      <div class="container">
+        <div class="section-title quiz-title">
+          <h2>Treinamento Anti-Desinformação</h2>
         </div>
+        <div class="quiz-container">
+          <p id="quiz-status">Cenário 1/4 | Grupo da Família</p>
+          <div id="headline-box">
+            <h4 id="quiz-headline">
+              🚨 ALERTA: Vacina de amanhã contém nanorrobôs! Não tome! Repasse
+              urgente!
+            </h4>
+          </div>
+          <div class="quiz-options">
+            <button class="btn btn-quiz" onclick="answerQuiz(true)">
+              👍 Compartilhar Imediatamente
+            </button>
+            <button class="btn btn-quiz-primary" onclick="answerQuiz(false)">
+              🔎 Checar na Internet
+            </button>
+          </div>
+          <p id="quiz-result"></p>
+          <button
+            id="next-btn"
+            class="btn btn-primary"
+            style="display: none; margin-top: 2rem"
+            onclick="loadNextQuestion()"
+          >
+            Próximo Cenário
+          </button>
+        </div>
+      </div>
     </section>
 
     <section id="action" class="action-center">
-        <div class="container">
-            <div class="section-title">
-                <h2>Seu Centro de Comando do Verificador</h2>
-            </div>
-            <p style="text-align: center; color: var(--text-light); max-width: 600px; margin: 0 auto;">Utilize estas agências profissionais de checagem de fatos para confirmar aquela mensagem estranha que chegou no grupo. É rápido e para a mentira na hora.</p>
-            
-            <div class="fact-check-grid">
-                <div class="fact-check-card">
-                    <h3>🔎 Agência Lupa</h3>
-                    <p>A primeira do Brasil. Classifica como Verdadeiro, Falso, Exagerado ou De Olho.</p>
-                    <a href="https://lupa.uol.com.br/" target="_blank" class="btn btn-quiz-primary">Acessar Lupa</a>
-                </div>
-                <div class="fact-check-card">
-                    <h3>🤔 Aos Fatos</h3>
-                    <p>Focada em discursos de políticos e conteúdos virais das redes sociais.</p>
-                    <a href="https://www.aosfatos.org/" target="_blank" class="btn btn-quiz-primary">Acessar Aos Fatos</a>
-                </div>
-                <div class="fact-check-card">
-                    <h3>✅ G1 - Fato ou Fake</h3>
-                    <p>Serviço rápido que desmente boatos populares do WhatsApp e redes sociais.</p>
-                    <a href="https://g1.globo.com/fato-ou-fake/" target="_blank" class="btn btn-quiz-primary">Acessar G1</a>
-                </div>
-            </div>
+      <div class="container">
+        <div class="section-title">
+          <h2>Onde Verificar as Notícias?</h2>
         </div>
+        <p
+          style="
+            text-align: center;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+          "
+        >
+          Recebeu algo duvidoso? Utilize estas agências profissionais e
+          gratuitas de checagem de fatos para descobrir a verdade em segundos.
+        </p>
+
+        <div class="fact-check-grid">
+          <div class="fact-check-card">
+            <h3>🔎 Agência Lupa</h3>
+            <p>
+              Pioneira no Brasil. Classifica as notícias da internet como
+              Verdadeiro, Falso ou Exagerado.
+            </p>
+            <a
+              href="https://lupa.uol.com.br/"
+              target="_blank"
+              class="btn btn-quiz-primary"
+              >Acessar Lupa</a
+            >
+          </div>
+          <div class="fact-check-card">
+            <h3>🤔 Aos Fatos</h3>
+            <p>
+              Especializada em verificar áudios, vídeos manipulados e conteúdos
+              virais das redes sociais.
+            </p>
+            <a
+              href="https://www.aosfatos.org/"
+              target="_blank"
+              class="btn btn-quiz-primary"
+              >Acessar Aos Fatos</a
+            >
+          </div>
+          <div class="fact-check-card">
+            <h3>✅ G1 - Fato ou Fake</h3>
+            <p>
+              Serviço de utilidade pública que desmente rapidamente os maiores
+              boatos populares do WhatsApp.
+            </p>
+            <a
+              href="https://g1.globo.com/fato-ou-fake/"
+              target="_blank"
+              class="btn btn-quiz-primary"
+              >Acessar G1</a
+            >
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="conclusion">
-        <div class="container">
-            <h2>A Honra da Verdade</h2>
-            <p>Um Escoteiro Sênior sabe que sua honra é seu maior patrimônio. No mundo digital, sua honra se traduz na integridade da informação que você consome e compartilha.</p>
-            <div class="oath-box">
-                "Prometo, pela minha honra, ser um guerreiro da verdade. <br>Não compartilharei mentiras. Serei o filtro, não o canal."
-            </div>
-            <br>
-            <a href="whatsapp://send?text=🛡️ Operação Claridade: O Guia do Escoteiro Contra a Desinformação. Aprenda a se defender de Fake News e golpes digitais! Acesse o guia da nossa Patrulha: https://guibazon.github.io/fake-news/" class="btn btn-oath">Compartilhar o Guia (Missão)</a>
+      <div class="container">
+        <h2>Junte-se à Nossa Missão</h2>
+        <p>
+          Nós da Patrulha Xingu acreditamos que a verdade constrói uma sociedade
+          melhor. Você não precisa usar lenço no pescoço para fazer a diferença:
+          basta ser o filtro das informações no seu círculo de amigos.
+        </p>
+        <div class="oath-box">
+          "Faço o compromisso de verificar a fonte antes de compartilhar. A
+          partir de hoje, a desinformação para em mim."
         </div>
+        <br />
+        <a
+          href="whatsapp://send?text=🛡️ Acesse o Guia Contra a Desinformação criado pela Patrulha Xingu. Aprenda a identificar Fake News, proteger seus dados e não cair em golpes digitais! Link: [INSIRA O LINK DO SEU GITHUB PAGES AQUI]"
+          class="btn btn-oath"
+          >Compartilhar no WhatsApp</a
+        >
+      </div>
     </section>
 
     <footer>
-        <p>Desenvolvido para a Especialidade de Prevenção à Fake News (Nível 3) | Guilherme Bazon - Patrulha Atenta</p>
-        <p>A verdade é o nosso Lema. Sempre Alerta!</p>
+      <p><strong>Campanha Educativa Comunitária</strong></p>
+      <p>
+        Desenvolvido por Guilherme Bazon | Patrulha Xingu - Escoteiros do Brasil
+      </p>
+      <p style="margin-top: 10px; font-size: 0.85rem">
+        Projeto para a Especialidade de Prevenção à Fake News (Nível 3)
+      </p>
     </footer>
 
     <script>
-        const quizData = [
-            {
-                status: "Cenário 1/4 | Grupo da Família",
-                headline: "🚨 ALERTA: Vacina de amanhã contém nanorrobôs que controlam a mente! Não tome! Repasse urgente!",
-                correct: false,
-                headlineBorder: "#ff4757", // Red for extreme fake
-                expl: "❌ Fake News Clássica! Usa tons de urgência, alarmismo e não cita fontes científicas. Tenta te fisgar pelo medo."
-            },
-            {
-                status: "Cenário 2/4 | Notícia Viral",
-                headline: "Atenção: Chuva de peixes em cidade do Nordeste é confirmada por G1.",
-                correct: true,
-                headlineBorder: "#2ed573", // Green for true
-                expl: "✅ Verdadeiro! O fato foi verificado e publicado por um veículo de credibilidade reconhecida."
-            },
-            {
-                status: "Cenário 3/4 | Áudio de WhatsApp",
-                headline: "Ouça o áudio do Ministro confirmando que o feriado foi cancelado por decreto.",
-                correct: false,
-                headlineBorder: "#ffa502", // Orange for suspicion
-                expl: "❌ Áudios sem data ou autor são ferramentas comuns de Fake News. Se é verdade, estará em portais de notícias oficiais."
-            },
-            {
-                status: "Cenário 4/4 | Desconto Incrível",
-                headline: "Acesse agora: Apenas hoje, Tênis Nike grátis! Clique e cadastre seus dados!",
-                correct: false,
-                headlineBorder: "#f1c40f", // Yellow for golpe
-                expl: "❌ Golpe Digital! É um phishing. Ofertas absurdas geralmente querem roubar seus dados sensíveis."
-            }
-        ];
+      const quizData = [
+        {
+          status: "Cenário 1/4 | Grupo da Família",
+          headline:
+            "🚨 ALERTA: Vacina de amanhã contém nanorrobôs! Não tome! Repasse urgente!",
+          correct: false,
+          headlineBorder: "#ff4757",
+          expl: "❌ Fake News Clássica! Textos que usam alarmismo, letras maiúsculas e pedem compartilhamento urgente geralmente são falsos.",
+        },
+        {
+          status: "Cenário 2/4 | Notícia Viral",
+          headline:
+            "Atenção: Novo sistema de pagamento instantâneo começa a funcionar amanhã.",
+          correct: true,
+          headlineBorder: "#2ed573",
+          expl: "✅ Pode ser verdade! Mas a atitude correta é sempre pesquisar em portais de notícias conhecidos antes de repassar.",
+        },
+        {
+          status: "Cenário 3/4 | Áudio de WhatsApp",
+          headline:
+            "Ouça o áudio vazado do prefeito confirmando que o feriado foi cancelado.",
+          correct: false,
+          headlineBorder: "#ffa502",
+          expl: "❌ Áudios sem fonte, sem data e sem nome de quem gravou são as ferramentas mais comuns de desinformação.",
+        },
+        {
+          status: "Cenário 4/4 | Desconto Incrível",
+          headline:
+            "Acesse agora: Apenas hoje, Tênis de R$ 900 por R$ 50! Cadastre seu CPF!",
+          correct: false,
+          headlineBorder: "#f1c40f",
+          expl: "❌ Golpe Digital (Phishing)! Ofertas boas demais para ser verdade são iscas para roubar seus dados financeiros.",
+        },
+      ];
 
-        let currentQuestion = 0;
-        let score = 0;
+      let currentQuestion = 0;
+      let score = 0;
 
-        function updateQuiz() {
-            const data = quizData[currentQuestion];
-            const headlineBox = document.getElementById('headline-box');
-            const resultBox = document.getElementById('quiz-result');
+      function updateQuiz() {
+        const data = quizData[currentQuestion];
+        const headlineBox = document.getElementById("headline-box");
+        const resultBox = document.getElementById("quiz-result");
 
-            document.getElementById('quiz-status').innerText = data.status;
-            document.getElementById('quiz-headline').innerText = data.headline;
-            
-            headlineBox.style.borderColor = "#ddd"; // Reset border
-            resultBox.style.display = 'none';
-            document.getElementById('next-btn').style.display = 'none';
+        document.getElementById("quiz-status").innerText = data.status;
+        document.getElementById("quiz-headline").innerText = data.headline;
+
+        headlineBox.style.borderColor = "#ddd";
+        resultBox.style.display = "none";
+        document.getElementById("next-btn").style.display = "none";
+      }
+
+      function answerQuiz(userShared) {
+        const data = quizData[currentQuestion];
+        const resultBox = document.getElementById("quiz-result");
+        const headlineBox = document.getElementById("headline-box");
+
+        resultBox.style.display = "block";
+        headlineBox.style.borderColor = data.headlineBorder;
+
+        if (userShared === data.correct) {
+          resultBox.style.backgroundColor = "#d4edda";
+          resultBox.style.color = "#155724";
+
+          if (data.correct === true && userShared === true) {
+            resultBox.innerText =
+              "✅ Muito bem! Você identificou que era uma informação provável, mas lembra-se sempre de checar a fonte.";
+          } else {
+            resultBox.innerText = `✅ Perfeito! Você não caiu na armadilha. ${data.expl}`;
+          }
+          score++;
+        } else {
+          resultBox.style.backgroundColor = "#f8d7da";
+          resultBox.style.color = "#721c24";
+          resultBox.innerText = data.expl;
         }
 
-        function answerQuiz(userShared) {
-            const data = quizData[currentQuestion];
-            const resultBox = document.getElementById('quiz-result');
-            const headlineBox = document.getElementById('headline-box');
-            
-            resultBox.style.display = 'block';
-            headlineBox.style.borderColor = data.headlineBorder; // Change border based on answer
-            
-            if (userShared === data.correct) {
-                resultBox.style.backgroundColor = '#d4edda'; // Light Green
-                resultBox.style.color = '#155724';
-                
-                if(data.correct === true && userShared === true){
-                  resultBox.innerText = "✅ Muito bem! Você identificou corretamente que a notícia era verdadeira e confiável.";
-                } else {
-                    resultBox.innerText = `✅ Perfeito! Você identificou a mentira e não compartilhou. ${data.expl}`;
-                }
-                score++;
-            } else {
-                resultBox.style.backgroundColor = '#f8d7da'; // Light Red
-                resultBox.style.color = '#721c24';
-                resultBox.innerText = data.expl;
-            }
+        document.getElementById("next-btn").style.display = "inline-block";
+      }
 
-            document.getElementById('next-btn').style.display = 'inline-block';
+      function loadNextQuestion() {
+        currentQuestion++;
+        if (currentQuestion < quizData.length) {
+          updateQuiz();
+        } else {
+          document.getElementById("headline-box").innerHTML =
+            `<h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Teste Concluído!</h3><p style="font-size: 1.1rem; color: var(--text-light);">Você acertou ${score} de ${quizData.length} cenários. Compartilhe este guia com seus amigos e familiares.</p>`;
+          document.getElementById("quiz-status").innerText =
+            "Análise Finalizada";
+          document.getElementById("next-btn").style.display = "none";
+          document.querySelector(".quiz-options").style.display = "none";
         }
+      }
 
-        function loadNextQuestion() {
-            currentQuestion++;
-            if (currentQuestion < quizData.length) {
-                updateQuiz();
-            } else {
-                // Finalizar o quiz
-                document.getElementById('headline-box').innerHTML = `<h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Treinamento concluído, Verificador Sênior!</h3><p style="font-size: 1.1rem; color: var(--text-light);">Você acertou ${score} de ${quizData.length} cenários. Lembre-se dessas lições no mundo real!</p>`;
-                document.getElementById('quiz-status').innerText = "Missão Concluída";
-                document.getElementById('next-btn').style.display = 'none';
-                document.querySelector('.quiz-options').style.display = 'none';
-            }
-        }
-
-        updateQuiz(); // Inicializar o quiz
+      updateQuiz();
     </script>
-</body>
+  </body>
 </html>
